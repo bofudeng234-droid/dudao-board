@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>督导日常管理看板 2026-03-16</title>
+<style>
+  :root { --red:#d0342c; --orange:#e07a10; --blue:#1a66cc; --line:#e6e3dc; --mut:#8a877f; }
+  * { box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+         margin:0; background:#faf9f6; color:#26251f; line-height:1.6; }
+  .wrap { max-width:1080px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:24px; margin:0 0 4px; } h2 { font-size:18px; margin:36px 0 12px; }
+  h3 { font-size:15px; margin:18px 0 6px; }
+  .sub { color:var(--mut); font-size:13px; margin-bottom:20px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  .kpi .n { font-size:28px; font-weight:600; } .kpi .l { font-size:13px; color:var(--mut); }
+  .kpi.red .n { color:var(--red); } .kpi.orange .n { color:var(--orange); }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line);
+          border-radius:10px; overflow:hidden; font-size:13.5px; }
+  th { text-align:left; background:#f3f1ea; padding:8px 12px; font-weight:500; }
+  td { padding:8px 12px; border-top:1px solid var(--line); vertical-align:top; }
+  tr.p0 td { background:#fdf2f1; } tr.p1 td { background:#fdf7ef; }
+  .badge { display:inline-block; padding:1px 10px; border-radius:10px; font-size:12px; color:#fff; }
+  .badge.p0 { background:var(--red); } .badge.p1 { background:var(--orange); }
+  .store { font-weight:600; white-space:nowrap; } .facts { color:#44423a; }
+  .action { white-space:nowrap; font-weight:500; }
+  .red { color:var(--red); } b { font-weight:600; }
+  details summary { cursor:pointer; color:var(--blue); font-size:13px; }
+  .note { font-size:12.5px; color:var(--mut); margin-top:8px; }
+  input#q { width:260px; padding:8px 12px; border:1px solid var(--line); border-radius:8px;
+            font-size:14px; margin:16px 0 8px; }
+  code { background:#f3f1ea; padding:1px 8px; border-radius:6px; font-size:12.5px; }
+  .ins { background:#fff; border:1px solid var(--line); border-radius:10px; padding:6px 20px 14px; }
+  ul { margin:6px 0; padding-left:20px; }
+</style></head><body><div class="wrap">
+
+<h1>📌 督导日常管理看板</h1>
+<div class="sub">报告日期 2026-03-16 ｜ 覆盖 60 家门店（组1 乡镇店 + 组2 城市商业区店）
+ ｜ 校验通过，门店匹配率 100% ｜ 原则：规则做判定，AI 做表达</div>
+
+<div class="kpis">
+  <div class="kpi red"><div class="n">28</div><div class="l">P0 今天必须处理</div></div>
+  <div class="kpi orange"><div class="n">14</div><div class="l">P1 今天应关注</div></div>
+  <div class="kpi red"><div class="n">21</div><div class="l">过期物料事件（去重）</div></div>
+  <div class="kpi orange"><div class="n">42</div><div class="l">高峰严重超时时段</div></div>
+  <div class="kpi"><div class="n">21</div><div class="l">双重业绩异常门店</div></div>
+</div>
+
+<input id="q" placeholder="🔍 输入门店号筛选（如 1047）" oninput="flt(this.value)">
+
+<h2>今日重点（42 家）——打开第一眼：今天该管谁、管什么</h2>
+<table><tr><th width="60">级别</th><th width="90">门店</th><th>触发事实（逐条可溯源）</th><th width="200">建议动作</th></tr>
+<tr class="p0 store-row" data-store="1003店"><td><span class="badge p0">P0</span></td><td class="store">1003店</td><td class="facts">· 使用过期物料：去重 2 起（原始 2 行）</td><td class="action">私聊核实+限时整改</td></tr>
+<tr class="p0 store-row" data-store="1004店"><td><span class="badge p0">P0</span></td><td class="store">1004店</td><td class="facts">· 使用过期物料：去重 1 起（原始 1 行）<br>· 高峰严重超时：11时-12时 平均 10.2 分钟</td><td class="action">私聊核实+限时整改；高峰前提醒</td></tr>
+<tr class="p0 store-row" data-store="1006店"><td><span class="badge p0">P0</span></td><td class="store">1006店</td><td class="facts">· 高峰严重超时：12时-13时 平均 8.1 分钟<br>· 双重业绩异常：排名 34→41（下滑 7 名）且周环比 -9.4%</td><td class="action">高峰前提醒；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="1008店"><td><span class="badge p0">P0</span></td><td class="store">1008店</td><td class="facts">· 使用过期物料：去重 1 起（原始 1 行）</td><td class="action">私聊核实+限时整改</td></tr>
+<tr class="p0 store-row" data-store="1011店"><td><span class="badge p0">P0</span></td><td class="store">1011店</td><td class="facts">· 使用过期物料：去重 1 起（原始 1 行）<br>· 高峰严重超时：11时-12时 平均 10.7 分钟、13时-14时 平均 10.7 分钟、17时-18时 平均 9.9 分钟</td><td class="action">私聊核实+限时整改；高峰前提醒</td></tr>
+<tr class="p0 store-row" data-store="1012店"><td><span class="badge p0">P0</span></td><td class="store">1012店</td><td class="facts">· 高峰严重超时：12时-13时 平均 9.4 分钟<br>· 双重业绩异常：排名 22→23（下滑 1 名）且周环比 -15.7%</td><td class="action">高峰前提醒；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="1013店"><td><span class="badge p0">P0</span></td><td class="store">1013店</td><td class="facts">· 使用过期物料：去重 1 起（原始 1 行）<br>· 双重业绩异常：排名 15→19（下滑 4 名）且周环比 -20.4%</td><td class="action">私聊核实+限时整改；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="1016店"><td><span class="badge p0">P0</span></td><td class="store">1016店</td><td class="facts">· 使用过期物料：去重 1 起（原始 2 行）</td><td class="action">私聊核实+限时整改</td></tr>
+<tr class="p0 store-row" data-store="1017店"><td><span class="badge p0">P0</span></td><td class="store">1017店</td><td class="facts">· 使用过期物料：去重 1 起（原始 1 行）<br>· 高峰严重超时：18时-19时 平均 10.5 分钟、19时-20时 平均 8.2 分钟</td><td class="action">私聊核实+限时整改；高峰前提醒</td></tr>
+<tr class="p0 store-row" data-store="1018店"><td><span class="badge p0">P0</span></td><td class="store">1018店</td><td class="facts">· 高峰严重超时：19时-20时 平均 10.3 分钟<br>· 双重业绩异常：排名 21→29（下滑 8 名）且周环比 -1.4%</td><td class="action">高峰前提醒；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="1019店"><td><span class="badge p0">P0</span></td><td class="store">1019店</td><td class="facts">· 高峰严重超时：19时-20时 平均 11.7 分钟、13时-14时 平均 8.4 分钟<br>· 双重业绩异常：排名 28→33（下滑 5 名）且周环比 -2.6%</td><td class="action">高峰前提醒；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="1021店"><td><span class="badge p0">P0</span></td><td class="store">1021店</td><td class="facts">· 使用过期物料：去重 2 起（原始 2 行）<br>· 高峰严重超时：12时-13时 平均 9.1 分钟、17时-18时 平均 8.5 分钟</td><td class="action">私聊核实+限时整改；高峰前提醒</td></tr>
+<tr class="p0 store-row" data-store="1024店"><td><span class="badge p0">P0</span></td><td class="store">1024店</td><td class="facts">· 高峰严重超时：19时-20时 平均 8.3 分钟<br>· 双重业绩异常：排名 25→28（下滑 3 名）且周环比 -22.0%</td><td class="action">高峰前提醒；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="1026店"><td><span class="badge p0">P0</span></td><td class="store">1026店</td><td class="facts">· 高峰严重超时：11时-12时 平均 17.2 分钟<br>· 双重业绩异常：排名 5→9（下滑 4 名）且周环比 -1.4%</td><td class="action">高峰前提醒；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="1031店"><td><span class="badge p0">P0</span></td><td class="store">1031店</td><td class="facts">· 高峰严重超时：13时-14时 平均 18.2 分钟、19时-20时 平均 10.8 分钟、17时-18时 平均 8.7 分钟<br>· 双重业绩异常：排名 43→48（下滑 5 名）且周环比 -11.3%</td><td class="action">高峰前提醒；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="1033店"><td><span class="badge p0">P0</span></td><td class="store">1033店</td><td class="facts">· 使用过期物料：去重 2 起（原始 2 行）<br>· 双重业绩异常：排名 11→40（下滑 29 名）且周环比 -26.1%</td><td class="action">私聊核实+限时整改；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="1035店"><td><span class="badge p0">P0</span></td><td class="store">1035店</td><td class="facts">· 高峰严重超时：13时-14时 平均 9.6 分钟<br>· 双重业绩异常：排名 16→25（下滑 9 名）且周环比 -14.8%</td><td class="action">高峰前提醒；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="1036店"><td><span class="badge p0">P0</span></td><td class="store">1036店</td><td class="facts">· 使用过期物料：去重 1 起（原始 1 行）</td><td class="action">私聊核实+限时整改</td></tr>
+<tr class="p0 store-row" data-store="1037店"><td><span class="badge p0">P0</span></td><td class="store">1037店</td><td class="facts">· 高峰严重超时：12时-13时 平均 8.5 分钟<br>· 双重业绩异常：排名 13→27（下滑 14 名）且周环比 -19.6%</td><td class="action">高峰前提醒；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="1040店"><td><span class="badge p0">P0</span></td><td class="store">1040店</td><td class="facts">· 高峰严重超时：11时-12时 平均 9.9 分钟<br>· 双重业绩异常：排名 2→3（下滑 1 名）且周环比 -13.0%</td><td class="action">高峰前提醒；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="1044店"><td><span class="badge p0">P0</span></td><td class="store">1044店</td><td class="facts">· 使用过期物料：去重 1 起（原始 2 行）<br>· 高峰严重超时：17时-18时 平均 15.7 分钟</td><td class="action">私聊核实+限时整改；高峰前提醒</td></tr>
+<tr class="p0 store-row" data-store="1047店"><td><span class="badge p0">P0</span></td><td class="store">1047店</td><td class="facts">· 使用过期物料：去重 3 起（原始 7 行）<br>· 双重业绩异常：排名 42→47（下滑 5 名）且周环比 -31.1%</td><td class="action">私聊核实+限时整改；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="2004店"><td><span class="badge p0">P0</span></td><td class="store">2004店</td><td class="facts">· 高峰严重超时：11时-12时 平均 11.9 分钟<br>· 双重业绩异常：排名 3→4（下滑 1 名）且周环比 -3.4%</td><td class="action">高峰前提醒；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="2006店"><td><span class="badge p0">P0</span></td><td class="store">2006店</td><td class="facts">· 使用过期物料：去重 1 起（原始 1 行）</td><td class="action">私聊核实+限时整改</td></tr>
+<tr class="p0 store-row" data-store="2007店"><td><span class="badge p0">P0</span></td><td class="store">2007店</td><td class="facts">· 使用过期物料：去重 1 起（原始 1 行）<br>· 双重业绩异常：排名 5→7（下滑 2 名）且周环比 -14.9%</td><td class="action">私聊核实+限时整改；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="2008店"><td><span class="badge p0">P0</span></td><td class="store">2008店</td><td class="facts">· 高峰严重超时：13时-14时 平均 10.7 分钟<br>· 双重业绩异常：排名 6→8（下滑 2 名）且周环比 -18.8%</td><td class="action">高峰前提醒；经营沟通</td></tr>
+<tr class="p0 store-row" data-store="2009店"><td><span class="badge p0">P0</span></td><td class="store">2009店</td><td class="facts">· 使用过期物料：去重 1 起（原始 2 行）<br>· 高峰严重超时：13时-14时 平均 11.7 分钟、19时-20时 平均 11.4 分钟</td><td class="action">私聊核实+限时整改；高峰前提醒</td></tr>
+<tr class="p0 store-row" data-store="2011店"><td><span class="badge p0">P0</span></td><td class="store">2011店</td><td class="facts">· 使用过期物料：去重 1 起（原始 1 行）</td><td class="action">私聊核实+限时整改</td></tr>
+<tr class="p1 store-row" data-store="1001店"><td><span class="badge p1">P1</span></td><td class="store">1001店</td><td class="facts">· 高峰严重超时：11时-12时 平均 14.8 分钟、13时-14时 平均 12.6 分钟</td><td class="action">高峰前提醒</td></tr>
+<tr class="p1 store-row" data-store="1010店"><td><span class="badge p1">P1</span></td><td class="store">1010店</td><td class="facts">· 高峰严重超时：12时-13时 平均 13.3 分钟</td><td class="action">高峰前提醒</td></tr>
+<tr class="p1 store-row" data-store="1014店"><td><span class="badge p1">P1</span></td><td class="store">1014店</td><td class="facts">· 双重业绩异常：排名 18→21（下滑 3 名）且周环比 -3.4%</td><td class="action">经营沟通</td></tr>
+<tr class="p1 store-row" data-store="1023店"><td><span class="badge p1">P1</span></td><td class="store">1023店</td><td class="facts">· 双重业绩异常：排名 33→37（下滑 4 名）且周环比 -28.4%</td><td class="action">经营沟通</td></tr>
+<tr class="p1 store-row" data-store="1028店"><td><span class="badge p1">P1</span></td><td class="store">1028店</td><td class="facts">· 高峰严重超时：11时-12时 平均 21.1 分钟、17时-18时 平均 17.7 分钟、12时-13时 平均 16.2 分钟、13时-14时 平均 9.6 分钟、19时-20时 平均 8.4 分钟</td><td class="action">高峰前提醒</td></tr>
+<tr class="p1 store-row" data-store="1029店"><td><span class="badge p1">P1</span></td><td class="store">1029店</td><td class="facts">· 双重业绩异常：排名 31→35（下滑 4 名）且周环比 -19.5%</td><td class="action">经营沟通</td></tr>
+<tr class="p1 store-row" data-store="1034店"><td><span class="badge p1">P1</span></td><td class="store">1034店</td><td class="facts">· 双重业绩异常：排名 3→22（下滑 19 名）且周环比 -29.8%</td><td class="action">经营沟通</td></tr>
+<tr class="p1 store-row" data-store="1039店"><td><span class="badge p1">P1</span></td><td class="store">1039店</td><td class="facts">· 双重业绩异常：排名 24→26（下滑 2 名）且周环比 -23.9%</td><td class="action">经营沟通</td></tr>
+<tr class="p1 store-row" data-store="1041店"><td><span class="badge p1">P1</span></td><td class="store">1041店</td><td class="facts">· 高峰严重超时：12时-13时 平均 13.3 分钟、11时-12时 平均 8.2 分钟</td><td class="action">高峰前提醒</td></tr>
+<tr class="p1 store-row" data-store="1042店"><td><span class="badge p1">P1</span></td><td class="store">1042店</td><td class="facts">· 高峰严重超时：13时-14时 平均 10.4 分钟</td><td class="action">高峰前提醒</td></tr>
+<tr class="p1 store-row" data-store="1043店"><td><span class="badge p1">P1</span></td><td class="store">1043店</td><td class="facts">· 高峰严重超时：18时-19时 平均 22.3 分钟</td><td class="action">高峰前提醒</td></tr>
+<tr class="p1 store-row" data-store="1045店"><td><span class="badge p1">P1</span></td><td class="store">1045店</td><td class="facts">· 高峰严重超时：11时-12时 平均 8.2 分钟</td><td class="action">高峰前提醒</td></tr>
+<tr class="p1 store-row" data-store="2003店"><td><span class="badge p1">P1</span></td><td class="store">2003店</td><td class="facts">· 高峰严重超时：12时-13时 平均 8.5 分钟</td><td class="action">高峰前提醒</td></tr>
+<tr class="p1 store-row" data-store="2010店"><td><span class="badge p1">P1</span></td><td class="store">2010店</td><td class="facts">· 高峰严重超时：13时-14时 平均 14.8 分钟、12时-13时 平均 11.4 分钟</td><td class="action">高峰前提醒</td></tr></table>
+<div class="note">P0 = 过期物料 ≥1 起，或「高峰严重超时 + 双重业绩异常」叠加；P1 = 两者其一。合成规则写死可解释，非 AI 判定。</div>
+
+<h2>模块1 ｜ 业绩异常</h2>
+<h3>⚠ 双重异常（排名下滑且周环比为负，21 家，置顶）</h3>
+<table><tr><th>门店</th><th>上期排名</th><th>本期排名</th><th>变动</th><th>周环比</th><th>月环比</th></tr>
+<tr class="store-row" data-store="1040店"><td><b>⚠ 1040店</b></td><td>2</td><td>3</td><td><b class="red">+1</b></td><td><b class="red">-13.0%</b></td><td>-13.3%</td></tr>
+<tr class="store-row" data-store="2004店"><td><b>⚠ 2004店</b></td><td>3</td><td>4</td><td><b class="red">+1</b></td><td><b class="red">-3.4%</b></td><td>-21.8%</td></tr>
+<tr class="store-row" data-store="2007店"><td><b>⚠ 2007店</b></td><td>5</td><td>7</td><td><b class="red">+2</b></td><td><b class="red">-14.9%</b></td><td>+63.7%</td></tr>
+<tr class="store-row" data-store="2008店"><td><b>⚠ 2008店</b></td><td>6</td><td>8</td><td><b class="red">+2</b></td><td><b class="red">-18.8%</b></td><td>-71.2%</td></tr>
+<tr class="store-row" data-store="1026店"><td><b>⚠ 1026店</b></td><td>5</td><td>9</td><td><b class="red">+4</b></td><td><b class="red">-1.4%</b></td><td>-26.4%</td></tr>
+<tr class="store-row" data-store="1013店"><td><b>⚠ 1013店</b></td><td>15</td><td>19</td><td><b class="red">+4</b></td><td><b class="red">-20.4%</b></td><td>-60.8%</td></tr>
+<tr class="store-row" data-store="1014店"><td><b>⚠ 1014店</b></td><td>18</td><td>21</td><td><b class="red">+3</b></td><td><b class="red">-3.4%</b></td><td>-63.2%</td></tr>
+<tr class="store-row" data-store="1034店"><td><b>⚠ 1034店</b></td><td>3</td><td>22</td><td><b class="red">+19</b></td><td><b class="red">-29.8%</b></td><td>+16.4%</td></tr>
+<tr class="store-row" data-store="1012店"><td><b>⚠ 1012店</b></td><td>22</td><td>23</td><td><b class="red">+1</b></td><td><b class="red">-15.7%</b></td><td>-59.3%</td></tr>
+<tr class="store-row" data-store="1035店"><td><b>⚠ 1035店</b></td><td>16</td><td>25</td><td><b class="red">+9</b></td><td><b class="red">-14.8%</b></td><td>+12.6%</td></tr>
+<tr class="store-row" data-store="1039店"><td><b>⚠ 1039店</b></td><td>24</td><td>26</td><td><b class="red">+2</b></td><td><b class="red">-23.9%</b></td><td>-6.4%</td></tr>
+<tr class="store-row" data-store="1037店"><td><b>⚠ 1037店</b></td><td>13</td><td>27</td><td><b class="red">+14</b></td><td><b class="red">-19.6%</b></td><td>+6.6%</td></tr>
+<tr class="store-row" data-store="1024店"><td><b>⚠ 1024店</b></td><td>25</td><td>28</td><td><b class="red">+3</b></td><td><b class="red">-22.0%</b></td><td>-15.7%</td></tr>
+<tr class="store-row" data-store="1018店"><td><b>⚠ 1018店</b></td><td>21</td><td>29</td><td><b class="red">+8</b></td><td><b class="red">-1.4%</b></td><td>+17.1%</td></tr>
+<tr class="store-row" data-store="1019店"><td><b>⚠ 1019店</b></td><td>28</td><td>33</td><td><b class="red">+5</b></td><td><b class="red">-2.6%</b></td><td>+13.4%</td></tr>
+<tr class="store-row" data-store="1029店"><td><b>⚠ 1029店</b></td><td>31</td><td>35</td><td><b class="red">+4</b></td><td><b class="red">-19.5%</b></td><td>-62.1%</td></tr>
+<tr class="store-row" data-store="1023店"><td><b>⚠ 1023店</b></td><td>33</td><td>37</td><td><b class="red">+4</b></td><td><b class="red">-28.4%</b></td><td>-12.9%</td></tr>
+<tr class="store-row" data-store="1033店"><td><b>⚠ 1033店</b></td><td>11</td><td>40</td><td><b class="red">+29</b></td><td><b class="red">-26.1%</b></td><td>+17.1%</td></tr>
+<tr class="store-row" data-store="1006店"><td><b>⚠ 1006店</b></td><td>34</td><td>41</td><td><b class="red">+7</b></td><td><b class="red">-9.4%</b></td><td>-8.2%</td></tr>
+<tr class="store-row" data-store="1047店"><td><b>⚠ 1047店</b></td><td>42</td><td>47</td><td><b class="red">+5</b></td><td><b class="red">-31.1%</b></td><td>-96.8%</td></tr>
+<tr class="store-row" data-store="1031店"><td><b>⚠ 1031店</b></td><td>43</td><td>48</td><td><b class="red">+5</b></td><td><b class="red">-11.3%</b></td><td>-77.7%</td></tr></table>
+<h3>排名下滑（6 家）</h3>
+<table><tr><th>门店</th><th>上期排名</th><th>本期排名</th><th>变动</th><th>周环比</th><th>月环比</th></tr>
+<tr class="store-row" data-store="1004店"><td>1004店</td><td>10</td><td>11</td><td>+1</td><td>+6.4%</td><td>+2.3%</td></tr>
+<tr class="store-row" data-store="1038店"><td>1038店</td><td>23</td><td>24</td><td>+1</td><td>+10.1%</td><td>-3.7%</td></tr>
+<tr class="store-row" data-store="1049店"><td>1049店</td><td>27</td><td>31</td><td>+4</td><td>+16.3%</td><td>-30.6%</td></tr>
+<tr class="store-row" data-store="1021店"><td>1021店</td><td>30</td><td>32</td><td>+2</td><td>+6.6%</td><td>+6.0%</td></tr>
+<tr class="store-row" data-store="1002店"><td>1002店</td><td>32</td><td>34</td><td>+2</td><td>+6.3%</td><td>+19.4%</td></tr>
+<tr class="store-row" data-store="1032店"><td>1032店</td><td>44</td><td>45</td><td>+1</td><td>+29.8%</td><td>—</td></tr></table>
+<div class="note">口径：rank_delta = 本期排名 − 上期排名（标签排名 0316 vs 0315），
+delta &gt; 0 才是下滑；上升绝不标红。新进榜 0 家（不判下滑）、本周未上榜 0 家（单独关注）。</div>
+
+<h2>模块2 ｜ 营运风险</h2>
+<h3>🔴 使用过期物料（21 起，永远置顶）</h3>
+<table><tr><th width="90">门店</th><th width="110">去重事件数</th><th width="90">原始行数</th><th>明细（含 Excel 行号溯源）</th></tr>
+<tr class="store-row" data-store="1047店"><td class="store">1047店</td><td><b class="red">3</b></td><td>7</td><td class="facts"><details><summary>明细与溯源</summary>· 茉莉花茶茶汤 ｜ 过期时间 2026-03-16 16:33 ｜ 原始 4 行（Excel 行 3,4,5,6）<br>· 茉香绿茶茶汤 ｜ 过期时间 2026-03-16 14:31 ｜ 原始 1 行（Excel 行 2）<br>· 西米 ｜ 过期时间 2026-03-16 18:12 ｜ 原始 2 行（Excel 行 7,8）</details></td></tr>
+<tr class="store-row" data-store="1003店"><td class="store">1003店</td><td><b class="red">2</b></td><td>2</td><td class="facts"><details><summary>明细与溯源</summary>· 柠檬预混液 ｜ 过期时间 2026-03-16 14:17 ｜ 原始 1 行（Excel 行 14）<br>· 草莓调酱 ｜ 过期时间 2026-03-16 13:10 ｜ 原始 1 行（Excel 行 13）</details></td></tr>
+<tr class="store-row" data-store="1021店"><td class="store">1021店</td><td><b class="red">2</b></td><td>2</td><td class="facts"><details><summary>明细与溯源</summary>· 柠檬预混液 ｜ 过期时间 2026-03-16 13:45 ｜ 原始 1 行（Excel 行 11）<br>· 龙井茶汤 ｜ 过期时间 2026-03-16 13:18 ｜ 原始 1 行（Excel 行 12）</details></td></tr>
+<tr class="store-row" data-store="1033店"><td class="store">1033店</td><td><b class="red">2</b></td><td>2</td><td class="facts"><details><summary>明细与溯源</summary>· 复合桑葚柠檬汁 ｜ 过期时间 2026-03-16 16:44 ｜ 原始 1 行（Excel 行 9）<br>· 柠檬预混液 ｜ 过期时间 2026-03-16 19:09 ｜ 原始 1 行（Excel 行 10）</details></td></tr>
+<tr class="store-row" data-store="1004店"><td class="store">1004店</td><td><b class="red">1</b></td><td>1</td><td class="facts"><details><summary>明细与溯源</summary>· 山茶花味乌龙 ｜ 过期时间 2026-03-16 14:30 ｜ 原始 1 行（Excel 行 19）</details></td></tr>
+<tr class="store-row" data-store="1008店"><td class="store">1008店</td><td><b class="red">1</b></td><td>1</td><td class="facts"><details><summary>明细与溯源</summary>· 复合桑葚柠檬汁 ｜ 过期时间 2026-03-16 19:48 ｜ 原始 1 行（Excel 行 24）</details></td></tr>
+<tr class="store-row" data-store="1011店"><td class="store">1011店</td><td><b class="red">1</b></td><td>1</td><td class="facts"><details><summary>明细与溯源</summary>· 复合桑葚柠檬汁 ｜ 过期时间 2026-03-16 15:43 ｜ 原始 1 行（Excel 行 18）</details></td></tr>
+<tr class="store-row" data-store="1013店"><td class="store">1013店</td><td><b class="red">1</b></td><td>1</td><td class="facts"><details><summary>明细与溯源</summary>· 柠檬预混液 ｜ 过期时间 2026-03-16 18:50 ｜ 原始 1 行（Excel 行 20）</details></td></tr>
+<tr class="store-row" data-store="1016店"><td class="store">1016店</td><td><b class="red">1</b></td><td>2</td><td class="facts"><details><summary>明细与溯源</summary>· 西米 ｜ 过期时间 2026-03-16 17:35 ｜ 原始 2 行（Excel 行 22,23）</details></td></tr>
+<tr class="store-row" data-store="1017店"><td class="store">1017店</td><td><b class="red">1</b></td><td>1</td><td class="facts"><details><summary>明细与溯源</summary>· 西米 ｜ 过期时间 2026-03-16 13:34 ｜ 原始 1 行（Excel 行 21）</details></td></tr>
+<tr class="store-row" data-store="1036店"><td class="store">1036店</td><td><b class="red">1</b></td><td>1</td><td class="facts"><details><summary>明细与溯源</summary>· 橘粒 ｜ 过期时间 2026-03-16 18:08 ｜ 原始 1 行（Excel 行 17）</details></td></tr>
+<tr class="store-row" data-store="1044店"><td class="store">1044店</td><td><b class="red">1</b></td><td>2</td><td class="facts"><details><summary>明细与溯源</summary>· 复合桑葚柠檬汁 ｜ 过期时间 2026-03-16 19:38 ｜ 原始 2 行（Excel 行 15,16）</details></td></tr>
+<tr class="store-row" data-store="2006店"><td class="store">2006店</td><td><b class="red">1</b></td><td>1</td><td class="facts"><details><summary>明细与溯源</summary>· 复合桑葚柠檬汁 ｜ 过期时间 2026-03-16 16:08 ｜ 原始 1 行（Excel 行 51）</details></td></tr>
+<tr class="store-row" data-store="2007店"><td class="store">2007店</td><td><b class="red">1</b></td><td>1</td><td class="facts"><details><summary>明细与溯源</summary>· 山茶花味乌龙 ｜ 过期时间 2026-03-16 14:12 ｜ 原始 1 行（Excel 行 52）</details></td></tr>
+<tr class="store-row" data-store="2009店"><td class="store">2009店</td><td><b class="red">1</b></td><td>2</td><td class="facts"><details><summary>明细与溯源</summary>· 西米 ｜ 过期时间 2026-03-16 17:04 ｜ 原始 2 行（Excel 行 48,49）</details></td></tr>
+<tr class="store-row" data-store="2011店"><td class="store">2011店</td><td><b class="red">1</b></td><td>1</td><td class="facts"><details><summary>明细与溯源</summary>· 西米 ｜ 过期时间 2026-03-16 11:59 ｜ 原始 1 行（Excel 行 50）</details></td></tr></table>
+<h3>⏱ 高峰严重超时（42 条：11/12/13/17/18/19 时起始 且 平均出餐 ≥ 8 分钟）</h3>
+<table><tr><th>门店</th><th>时段</th><th>订单数</th><th>平均出餐（分钟）</th></tr>
+<tr class="store-row" data-store="1043店"><td class="store">1043店</td><td>18时-19时</td><td>15</td><td><b class="red">22.3</b></td></tr>
+<tr class="store-row" data-store="1028店"><td class="store">1028店</td><td>11时-12时</td><td>22</td><td><b class="red">21.1</b></td></tr>
+<tr class="store-row" data-store="1031店"><td class="store">1031店</td><td>13时-14时</td><td>6</td><td><b class="red">18.2</b></td></tr>
+<tr class="store-row" data-store="1028店"><td class="store">1028店</td><td>17时-18时</td><td>12</td><td><b class="red">17.7</b></td></tr>
+<tr class="store-row" data-store="1026店"><td class="store">1026店</td><td>11时-12时</td><td>45</td><td><b class="red">17.2</b></td></tr>
+<tr class="store-row" data-store="1028店"><td class="store">1028店</td><td>12时-13时</td><td>25</td><td><b class="red">16.2</b></td></tr>
+<tr class="store-row" data-store="1044店"><td class="store">1044店</td><td>17时-18时</td><td>2</td><td><b class="red">15.7</b></td></tr>
+<tr class="store-row" data-store="2010店"><td class="store">2010店</td><td>13时-14时</td><td>20</td><td><b class="red">14.8</b></td></tr>
+<tr class="store-row" data-store="1001店"><td class="store">1001店</td><td>11时-12时</td><td>34</td><td><b class="red">14.8</b></td></tr>
+<tr class="store-row" data-store="1041店"><td class="store">1041店</td><td>12时-13时</td><td>37</td><td><b class="red">13.3</b></td></tr>
+<tr class="store-row" data-store="1010店"><td class="store">1010店</td><td>12时-13时</td><td>22</td><td><b class="red">13.3</b></td></tr>
+<tr class="store-row" data-store="1001店"><td class="store">1001店</td><td>13时-14时</td><td>46</td><td><b class="red">12.6</b></td></tr>
+<tr class="store-row" data-store="2004店"><td class="store">2004店</td><td>11时-12时</td><td>19</td><td><b class="red">11.9</b></td></tr>
+<tr class="store-row" data-store="2009店"><td class="store">2009店</td><td>13时-14时</td><td>26</td><td><b class="red">11.7</b></td></tr>
+<tr class="store-row" data-store="1019店"><td class="store">1019店</td><td>19时-20时</td><td>23</td><td><b class="red">11.7</b></td></tr>
+<tr class="store-row" data-store="2009店"><td class="store">2009店</td><td>19时-20时</td><td>25</td><td><b class="red">11.4</b></td></tr>
+<tr class="store-row" data-store="2010店"><td class="store">2010店</td><td>12时-13时</td><td>16</td><td><b class="red">11.4</b></td></tr>
+<tr class="store-row" data-store="1031店"><td class="store">1031店</td><td>19时-20时</td><td>9</td><td><b class="red">10.8</b></td></tr>
+<tr class="store-row" data-store="1011店"><td class="store">1011店</td><td>11时-12时</td><td>39</td><td><b class="red">10.7</b></td></tr>
+<tr class="store-row" data-store="2008店"><td class="store">2008店</td><td>13时-14时</td><td>13</td><td><b class="red">10.7</b></td></tr>
+<tr class="store-row" data-store="1011店"><td class="store">1011店</td><td>13时-14时</td><td>38</td><td><b class="red">10.7</b></td></tr>
+<tr class="store-row" data-store="1017店"><td class="store">1017店</td><td>18时-19时</td><td>13</td><td><b class="red">10.5</b></td></tr>
+<tr class="store-row" data-store="1042店"><td class="store">1042店</td><td>13时-14时</td><td>7</td><td><b class="red">10.4</b></td></tr>
+<tr class="store-row" data-store="1018店"><td class="store">1018店</td><td>19时-20时</td><td>11</td><td><b class="red">10.3</b></td></tr>
+<tr class="store-row" data-store="1004店"><td class="store">1004店</td><td>11时-12时</td><td>27</td><td><b class="red">10.2</b></td></tr>
+<tr class="store-row" data-store="1040店"><td class="store">1040店</td><td>11时-12时</td><td>48</td><td><b class="red">9.9</b></td></tr>
+<tr class="store-row" data-store="1011店"><td class="store">1011店</td><td>17时-18时</td><td>25</td><td><b class="red">9.9</b></td></tr>
+<tr class="store-row" data-store="1035店"><td class="store">1035店</td><td>13时-14时</td><td>25</td><td><b class="red">9.6</b></td></tr>
+<tr class="store-row" data-store="1028店"><td class="store">1028店</td><td>13时-14时</td><td>13</td><td><b class="red">9.6</b></td></tr>
+<tr class="store-row" data-store="1012店"><td class="store">1012店</td><td>12时-13时</td><td>20</td><td><b class="red">9.4</b></td></tr>
+<tr class="store-row" data-store="1021店"><td class="store">1021店</td><td>12时-13时</td><td>21</td><td><b class="red">9.1</b></td></tr>
+<tr class="store-row" data-store="1031店"><td class="store">1031店</td><td>17时-18时</td><td>14</td><td><b class="red">8.7</b></td></tr>
+<tr class="store-row" data-store="1021店"><td class="store">1021店</td><td>17时-18时</td><td>17</td><td><b class="red">8.5</b></td></tr>
+<tr class="store-row" data-store="2003店"><td class="store">2003店</td><td>12时-13时</td><td>30</td><td><b class="red">8.5</b></td></tr>
+<tr class="store-row" data-store="1037店"><td class="store">1037店</td><td>12时-13时</td><td>20</td><td><b class="red">8.5</b></td></tr>
+<tr class="store-row" data-store="1028店"><td class="store">1028店</td><td>19时-20时</td><td>18</td><td><b class="red">8.4</b></td></tr>
+<tr class="store-row" data-store="1019店"><td class="store">1019店</td><td>13时-14时</td><td>15</td><td><b class="red">8.4</b></td></tr>
+<tr class="store-row" data-store="1024店"><td class="store">1024店</td><td>19时-20时</td><td>19</td><td><b class="red">8.3</b></td></tr>
+<tr class="store-row" data-store="1017店"><td class="store">1017店</td><td>19时-20时</td><td>10</td><td><b class="red">8.2</b></td></tr>
+<tr class="store-row" data-store="1041店"><td class="store">1041店</td><td>11时-12时</td><td>24</td><td><b class="red">8.2</b></td></tr>
+<tr class="store-row" data-store="1045店"><td class="store">1045店</td><td>11时-12时</td><td>31</td><td><b class="red">8.2</b></td></tr>
+<tr class="store-row" data-store="1006店"><td class="store">1006店</td><td>12时-13时</td><td>14</td><td><b class="red">8.1</b></td></tr></table>
+<div class="note">双口径说明：去重事件数为管理口径（同店+同物料+同过期时间合并），原始行数保留供对账。非高峰/轻微超时 290 条已折叠，不占首屏。</div>
+
+<h2>模块4 ｜ AI 管理洞察 <span style="font-size:13px;color:var(--mut)">⚙️ 模板兜底（规则直填，结构与 AI 版一致） ｜ 最终判断以督导为准</span></h2>
+<div class="ins"><h3>① 今日必须管</h3><ul><li><b>1003店</b>：使用过期物料：去重 2 起（原始 2 行） → <code>限时整改</code></li><li><b>1004店</b>：使用过期物料：去重 1 起（原始 1 行）；高峰严重超时：11时-12时 平均 10.2 分钟 → <code>限时整改</code></li><li><b>1006店</b>：高峰严重超时：12时-13时 平均 8.1 分钟；双重业绩异常：排名 34→41（下滑 7 名）且周环比 -9.4% → <code>高峰前提醒</code></li></ul><h3>② 跨店风险模式</h3><ul><li><b>10家店高峰严重超时集中在13时-14时</b>（1031店、2010店、1001店、2009店、2008店、1011店、1042店、1035店、1028店、1019店）→ <code>高峰前提醒</code></li><li><b>9家店高峰严重超时集中在11时-12时</b>（1028店、1026店、1001店、2004店、1011店、1004店、1040店、1041店、1045店）→ <code>高峰前提醒</code></li><li><b>9家店高峰严重超时集中在12时-13时</b>（1028店、1041店、1010店、2010店、1012店、1021店、2003店、1037店、1006店）→ <code>高峰前提醒</code></li></ul><h3>③ 业绩关注</h3><ul><li><b>1040店</b>：排名 2→3（下滑 1 名），周环比 -13.0% → <code>经营沟通</code></li><li><b>2004店</b>：排名 3→4（下滑 1 名），周环比 -3.4% → <code>经营沟通</code></li><li><b>2007店</b>：排名 5→7（下滑 2 名），周环比 -14.9% → <code>经营沟通</code></li></ul><h3>④ 后续复查</h3><ul><li>复查今日 P0 门店整改是否完成（1003店、1004店、1006店）</li><li>明日高峰时段复查出餐时长（1001店、1004店、1006店）</li></ul></div>
+<div class="note">三道防线：动作只能取枚举（私聊核实/限时整改/高峰前提醒/经营沟通/持续观察）；洞察中的数字必须存在于输入数据，出圈即拦截；拦截或断网自动切换模板兜底，页面结构不变。</div>
+
+<div class="note" style="margin-top:32px">阈值配置（config.yaml）：高峰时段起始 [11, 12, 13, 17, 18, 19] 时 ｜ 严重超时 ≥ 8 分钟 ｜
+下滑判定 rank_delta ≥ 1 ｜ 生成自 dudao-lite 规则引擎（21 项 pytest 口径测试全绿）</div>
+
+<script>
+function flt(v) {
+  v = v.trim();
+  document.querySelectorAll('.store-row').forEach(function(tr) {
+    tr.style.display = (!v || tr.dataset.store.indexOf(v) !== -1) ? '' : 'none';
+  });
+}
+</script>
+</div></body></html>
